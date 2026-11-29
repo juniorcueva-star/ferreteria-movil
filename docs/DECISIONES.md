@@ -34,3 +34,13 @@ Sirven para revisar el diseño y para la presentación.
 ## M8. Los datos del celular no se respaldan
 La dirección del servidor y la sesión no se copian a la nube ni a otro celular (`allowBackup=false` y reglas de
 extracción de datos).
+
+## M9. Sesión de un turno y navegación según lo guardado
+El token del backend dura 8 horas (un turno). Se guarda en el celular con su hora de vencimiento; al vencer, o si el
+servidor lo rechaza (401), se borra y la app vuelve sola al inicio de sesión. La pantalla que se muestra sale de lo
+guardado: sin servidor → configurarlo; sin sesión → iniciar sesión; con sesión → inicio. Cambiar de servidor cierra la
+sesión, porque el token de un servidor no sirve en otro.
+
+## M10. El inicio muestra solo lo que permite el rol
+El vendedor no ve "Ajustar inventario" (la API tampoco se lo permite). Las acciones que todavía no están construidas
+aparecen como "Próximamente".

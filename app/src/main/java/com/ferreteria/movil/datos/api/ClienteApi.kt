@@ -18,9 +18,9 @@ object ClienteApi {
 
     /**
      * Crea el cliente para un servidor. [token] se consulta en cada peticion: si hay sesion, va en el header
-     * Authorization: Bearer, igual que en la web.
+     * Authorization: Bearer, igual que en la web. [alVencerSesion] se llama si el servidor rechaza el token.
      */
-    fun crear(urlBase: String, token: () -> String? = { null }): ApiFerreteria {
+    fun crear(urlBase: String, token: () -> String? = { null }, alVencerSesion: () -> Unit = {}): ApiFerreteria {
         val http = OkHttpClient.Builder()
             .connectTimeout(8, TimeUnit.SECONDS)
             .readTimeout(20, TimeUnit.SECONDS)
@@ -30,7 +30,10 @@ object ClienteApi {
                     .header("Accept", "application/json")
                     .apply { if (!actual.isNullOrBlank()) header("Authorization", "Bearer $actual") }
                     .build()
-                cadena.proceed(peticion)
+                val respuesta = cadena.proceed(peticion)
+                // Con token y aun asi 401: la sesion vencio o el usuario fue desactivado
+                if (respuesta.code == 401 && !actual.isNullOrBlank()) alVencerSesion()
+                respuesta
             }
             .build()
         return Retrofit.Builder()
