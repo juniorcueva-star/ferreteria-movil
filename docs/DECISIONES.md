@@ -96,3 +96,9 @@ dueño elige la tienda o el almacén; como la app no tiene una ruta de ubicacion
 productos se agregan con la misma búsqueda (modo "Elegir producto") o con el escáner, que devuelven el producto al
 ajuste. Si se elige una presentación (Ej: Caja x100), la cantidad va en esa presentación y la app muestra su
 equivalente en unidad base.
+
+## M20. Pulido final y versión 1.0.0
+Todas las pantallas tienen estados de carga, vacío y error con un botón para reintentar. El modo oscuro se revisó con
+capturas: la tarjeta de bienvenida y los bordes de los mosaicos ahora se distinguen sobre el fondo negro. La guía
+`docs/GUIA_INSTALAR.md` explica cómo probar en Windows (emulador con `10.0.2.2:8080`, celular por USB, firewall del
+puerto 8080) y cómo generar el APK de depuración. La versión pasa a 1.0.0 (versionCode 2).

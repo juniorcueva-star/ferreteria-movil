@@ -29,6 +29,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -64,7 +65,9 @@ fun PantallaInicio(
             Text("Ivera", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(start = 12.dp).weight(1f))
             IconButton(onClick = alCerrarSesion) { Icon(Icons.AutoMirrored.Outlined.Logout, contentDescription = "Cerrar sesión") }
         }
-        Surface(color = Marca.Tinta, contentColor = androidx.compose.ui.graphics.Color.White, shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
+        // En modo oscuro el fondo ya es tinta: la tarjeta se aclara un poco para que se distinga
+        val oscuro = MaterialTheme.colorScheme.background.luminance() < 0.5f
+        Surface(color = if (oscuro) androidx.compose.ui.graphics.Color(0xFF262626) else Marca.Tinta, contentColor = androidx.compose.ui.graphics.Color.White, shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text("Hola, ${usuario.nombres.substringBefore(' ')}", style = MaterialTheme.typography.headlineMedium)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -97,7 +100,7 @@ private fun Mosaico(accion: Accion, habilitada: Boolean, alPulsar: () -> Unit, m
     Surface(
         shape = RoundedCornerShape(18.dp),
         color = MaterialTheme.colorScheme.surface,
-        border = androidx.compose.foundation.BorderStroke(2.dp, if (habilitada) Marca.Tinta else MaterialTheme.colorScheme.outline),
+        border = androidx.compose.foundation.BorderStroke(2.dp, if (habilitada) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline),
         shadowElevation = 0.dp,
         modifier = modifier.aspectRatio(1f).clickable(enabled = habilitada, role = Role.Button, onClickLabel = accion.titulo, onClick = alPulsar),
     ) {

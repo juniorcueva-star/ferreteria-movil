@@ -93,6 +93,14 @@ class PantallasCatalogoTest {
     }
 
     @Test
+    fun `la busqueda en modo oscuro se lee bien`() {
+        val vm = BuscarViewModel(CatalogoFalso(), ModoBusqueda.PRECIOS, espera = 0)
+        compose.setContent { Tema(oscuro = true) { PantallaBuscar(vm, {}, {}) } }
+        compose.onNodeWithText("S/ 0.70").assertIsDisplayed()
+        compose.capturar("19-buscar-oscuro")
+    }
+
+    @Test
     fun `si el producto ya no existe se puede reintentar`() {
         val vm = ProductoViewModel(CatalogoFalso(), 99)
         compose.setContent { Tema(oscuro = false) { PantallaProducto(vm, stockPrimero = false, alVolver = {}) } }

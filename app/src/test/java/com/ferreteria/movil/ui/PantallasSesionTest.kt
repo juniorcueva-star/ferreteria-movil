@@ -1,6 +1,7 @@
 package com.ferreteria.movil.ui
 
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -64,5 +65,20 @@ class PantallasSesionTest {
         compose.setContent { IveraTema(oscuro = false) { PantallaInicio(sesion("ALMACENERO", "Almacén Central"), emptySet(), {}, {}) } }
         compose.onNodeWithText("Ajustar inventario").assertIsDisplayed()
         compose.capturar("06-inicio-almacenero")
+    }
+
+    @Test
+    fun `el dueño ve todo listo y el modo oscuro se distingue`() {
+        compose.setContent {
+            IveraTema(oscuro = true) {
+                androidx.compose.material3.Surface(androidx.compose.ui.Modifier.fillMaxSize(), color = androidx.compose.material3.MaterialTheme.colorScheme.background) {
+                    PantallaInicio(sesion("ADMIN", "Oficina"), com.ferreteria.movil.ui.inicio.Accion.entries.toSet(), {}, {})
+                }
+            }
+        }
+        compose.onNodeWithText("Dueño").assertIsDisplayed()
+        compose.onNodeWithText("Ajustar inventario").assertIsDisplayed()
+        compose.onNodeWithText("Próximamente").assertDoesNotExist()
+        compose.capturar("18-inicio-dueno-oscuro")
     }
 }

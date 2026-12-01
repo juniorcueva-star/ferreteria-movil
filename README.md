@@ -10,6 +10,19 @@ el mismo inicio de sesión, los mismos roles y la misma base de datos.
 App móvil (Kotlin) ──HTTPS + JSON──► API REST (Spring Boot) ──SQL──► PostgreSQL
 ```
 
+## Qué hace
+
+| Pantalla | Quién la ve | Qué permite |
+|---|---|---|
+| Conectar con el servidor | Todos | Escribir la IP de la laptop donde corre el backend |
+| Iniciar sesión | Todos | Mismo usuario y contraseña de la web |
+| Buscar producto | Todos | Buscar por nombre, código o medida; ver precios, ofertas y precio por mayor |
+| Escanear código | Todos | Leer el código de barras con la cámara y abrir el producto |
+| Stock por ubicación | Todos | Ver el stock en ROMEL, TODOPERNOS y el almacén, y dónde está bajo |
+| Ajustar inventario | Dueño y Almacenero | Registrar entradas y salidas con motivo |
+
+Capturas de cada pantalla en [docs/capturas](docs/capturas).
+
 ## Tecnologías
 
 | Parte | Tecnología |
@@ -19,11 +32,15 @@ App móvil (Kotlin) ──HTTPS + JSON──► API REST (Spring Boot) ──SQL
 | Navegación | Navigation Compose |
 | Conexión con la API | Retrofit + OkHttp + kotlinx.serialization |
 | Datos en el celular | DataStore (dirección del servidor y sesión) |
+| Escáner | CameraX + ML Kit (lee sin internet) |
 | Pruebas | JUnit, MockWebServer y Robolectric (con capturas de pantalla) |
 
 Android 8.0 o superior (minSdk 26).
 
 ## Cómo abrirla
+
+**Guía completa paso a paso para Windows:** [docs/GUIA_INSTALAR.md](docs/GUIA_INSTALAR.md) (Android Studio,
+emulador, celular por USB, IP de la laptop, firewall y cómo generar el APK). Resumen:
 
 1. Instala **Android Studio** (versión actual).
 2. *File → Open* y elige esta carpeta. Android Studio descarga lo que falte.
