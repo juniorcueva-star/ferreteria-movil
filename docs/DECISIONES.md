@@ -44,3 +44,29 @@ sesión, porque el token de un servidor no sirve en otro.
 ## M10. El inicio muestra solo lo que permite el rol
 El vendedor no ve "Ajustar inventario" (la API tampoco se lo permite). Las acciones que todavía no están construidas
 aparecen como "Próximamente".
+
+## M11. Buscar mientras se escribe, con paginación
+La búsqueda espera 350 ms sin teclear antes de llamar al servidor, para no hacer una petición por cada letra. El
+botón de buscar del teclado busca al instante. Se piden 20 productos por página y la siguiente se carga sola al llegar
+al final de la lista. Sin texto se listan todos los productos.
+
+## M12. Precio de hoy calculado en el celular
+La oferta se muestra solo si tiene precio y la fecha de hoy está entre `ofertaDesde` y `ofertaHasta` (una fecha vacía
+no limita). En ese caso se ve el precio de oferta y el normal tachado. Los precios por mayor (escalas) se listan
+debajo de cada presentación. Los montos se muestran en soles con dos decimales (S/ 1,250.50).
+
+## M13. "Stock por ubicación" reutiliza la búsqueda
+El mosaico de stock abre la misma búsqueda, pero en cada producto muestra el total y en cuántos lugares está bajo
+(pidiendo `/api/inventario/resumen` con los productos de la página). Al abrir un producto desde ahí, el stock aparece
+primero. El stock va en unidad base (und, kg o m), igual que en el backend. Si el stock no carga, el producto y sus
+precios se siguen mostrando con un aviso.
+
+## M14. Pantallas probadas con un catálogo de ejemplo
+Las pantallas reciben una interfaz (`FuenteCatalogo`) en lugar de llamar directo a la red. En las pruebas se usa un
+catálogo de ejemplo con pernos, tuercas, arandelas y alambre, y con eso se generan las capturas sin servidor. La lectura
+real de la API se prueba aparte con MockWebServer. La respuesta del resumen de stock se acepta como lista o como
+página, para no depender de un detalle del backend.
+
+## M15. Pruebas que esperan de verdad lo que se guarda en otro hilo
+DataStore guarda en su propio hilo. La prueba de "si el servidor rechaza el token se cierra la sesión" a veces miraba
+antes de que terminara el guardado y fallaba al azar. Ahora espera hasta 5 segundos reales a que la sesión quede vacía.

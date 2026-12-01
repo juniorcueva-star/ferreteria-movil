@@ -5,7 +5,10 @@ import com.ferreteria.movil.datos.Conexion
 import com.ferreteria.movil.datos.Preferencias
 import com.ferreteria.movil.datos.Resultado
 import com.ferreteria.movil.datos.Sesion
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
@@ -79,6 +82,8 @@ class ConexionTest {
 
         runCatching { conexion.api()!!.usuarioActual() }
         testScheduler.advanceUntilIdle()
-        assertNull(preferencias.sesion.first())
+        // El borrado lo guarda DataStore en su propio hilo: se espera en tiempo real (maximo 5 s)
+        val sesion = withContext(Dispatchers.Default) { withTimeoutOrNull(5_000) { preferencias.sesion.first { it == null } } ?: preferencias.sesion.first() }
+        assertNull(sesion)
     }
 }

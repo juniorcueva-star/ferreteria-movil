@@ -27,3 +27,68 @@ data class Usuario(
     val ubicacionNombre: String? = null,
     val activo: Boolean = true,
 )
+
+/** Pagina de resultados del backend (Spring): pagina empieza en 0. */
+@Serializable
+data class Pagina<T>(
+    val contenido: List<T> = emptyList(),
+    val pagina: Int = 0,
+    val tamano: Int = 0,
+    val totalElementos: Long = 0,
+    val totalPaginas: Int = 0,
+)
+
+/** Precio por mayor: desde [cantidadMinima] (en la presentacion) cada una cuesta [precio]. */
+@Serializable
+data class Escala(val cantidadMinima: Double, val precio: Double)
+
+/** Forma de vender un producto (unidad, caja x100, kilo...). [factor] = cuantas unidades base trae. */
+@Serializable
+data class Presentacion(
+    val id: Long,
+    val nombre: String,
+    val factor: Double = 1.0,
+    val precioVenta: Double = 0.0,
+    val codigoBarras: String? = null,
+    val principal: Boolean = false,
+    val activo: Boolean = true,
+    val precioOferta: Double? = null,
+    val ofertaDesde: String? = null,
+    val ofertaHasta: String? = null,
+    val escalas: List<Escala> = emptyList(),
+)
+
+@Serializable
+data class Producto(
+    val id: Long,
+    val codigo: String = "",
+    val nombre: String,
+    val descripcion: String? = null,
+    val marca: String? = null,
+    val categoriaNombre: String? = null,
+    val unidadBase: String = "UNIDAD",
+    val imagenUrl: String? = null,
+    val activo: Boolean = true,
+    val presentaciones: List<Presentacion> = emptyList(),
+    val tipo: String? = null,
+    val acabado: String? = null,
+    val medida: String? = null,
+)
+
+/** Stock de un producto en una tienda o en el almacen, en unidad base. */
+@Serializable
+data class StockUbicacion(
+    val ubicacionId: Long,
+    val ubicacionNombre: String,
+    val tipo: String = "TIENDA",
+    val cantidad: Double = 0.0,
+    val stockMinimo: Double = 0.0,
+    val bajo: Boolean = false,
+)
+
+@Serializable
+data class ResumenStock(
+    val productoId: Long = 0,
+    val ubicaciones: List<StockUbicacion> = emptyList(),
+    val total: Double = 0.0,
+)

@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ErrorOutline
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -74,5 +75,64 @@ fun LogoTuerca(tamano: Dp = 72.dp) {
             drawPath(hex, Marca.Tinta, style = Stroke(width = w * 0.04f))
             drawCircle(Marca.Tinta, radius = w * 0.2f)
         }
+    }
+}
+
+/** Barra de arriba con flecha para volver y titulo. */
+@Composable
+fun BarraSuperior(titulo: String, alVolver: () -> Unit, modifier: Modifier = Modifier) {
+    Row(modifier.fillMaxWidth().padding(start = 4.dp, end = 16.dp, top = 4.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        androidx.compose.material3.IconButton(onClick = alVolver) {
+            Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Volver")
+        }
+        Text(titulo, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+    }
+}
+
+/** Ruedita de carga centrada, con un texto debajo. */
+@Composable
+fun Cargando(modifier: Modifier = Modifier, texto: String = "Cargando…") {
+    androidx.compose.foundation.layout.Column(
+        modifier.fillMaxWidth().padding(32.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        CircularProgressIndicator(color = MaterialTheme.colorScheme.onSurface, strokeWidth = 3.dp)
+        Text(texto, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+/** Mensaje amable cuando no hay nada que mostrar, con una accion opcional (Ej: reintentar). */
+@Composable
+fun EstadoVacio(
+    icono: androidx.compose.ui.graphics.vector.ImageVector,
+    titulo: String,
+    detalle: String,
+    modifier: Modifier = Modifier,
+    accion: String? = null,
+    alAccionar: () -> Unit = {},
+) {
+    androidx.compose.foundation.layout.Column(
+        modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 40.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Surface(color = MaterialTheme.colorScheme.surfaceVariant, shape = RoundedCornerShape(20.dp), modifier = Modifier.size(72.dp)) {
+            Box(contentAlignment = Alignment.Center) { Icon(icono, contentDescription = null, modifier = Modifier.size(34.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
+        }
+        Text(titulo, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        Text(detalle, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        if (accion != null) {
+            Spacer(Modifier.height(4.dp))
+            androidx.compose.material3.OutlinedButton(onClick = alAccionar, shape = RoundedCornerShape(12.dp)) { Text(accion, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface) }
+        }
+    }
+}
+
+/** Etiqueta pequena redondeada (Ej: "Oferta", "Stock bajo"). */
+@Composable
+fun Insignia(texto: String, fondo: androidx.compose.ui.graphics.Color, letra: androidx.compose.ui.graphics.Color, modifier: Modifier = Modifier) {
+    Surface(color = fondo, contentColor = letra, shape = RoundedCornerShape(50), modifier = modifier) {
+        Text(texto, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp))
     }
 }

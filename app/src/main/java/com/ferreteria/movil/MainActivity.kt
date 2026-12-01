@@ -21,6 +21,14 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
+import com.ferreteria.movil.ui.catalogo.BuscarViewModel
+import com.ferreteria.movil.ui.catalogo.ModoBusqueda
+import com.ferreteria.movil.ui.catalogo.PantallaBuscar
+import com.ferreteria.movil.ui.catalogo.PantallaProducto
+import com.ferreteria.movil.ui.catalogo.ProductoViewModel
 import com.ferreteria.movil.datos.EstadoGuardado
 import com.ferreteria.movil.ui.inicio.Accion
 import com.ferreteria.movil.ui.inicio.PantallaInicio
@@ -45,6 +53,11 @@ object Rutas {
     const val SERVIDOR = "servidor"
     const val LOGIN = "login"
     const val INICIO = "inicio"
+    const val BUSCAR = "buscar/{modo}"
+    const val PRODUCTO = "producto/{id}?stock={stock}"
+
+    fun buscar(modo: ModoBusqueda) = "buscar/${modo.ruta}"
+    fun producto(id: Long, stockPrimero: Boolean = false) = "producto/$id?stock=$stockPrimero"
 
     /** A donde debe estar la app segun lo guardado: sin servidor, a configurarlo; sin sesion, a entrar. */
     fun base(estado: EstadoGuardado): String = when {
@@ -55,7 +68,7 @@ object Rutas {
 }
 
 /** Acciones ya construidas (las demas salen como "Próximamente"). */
-private val ACCIONES_LISTAS = emptySet<Accion>()
+private val ACCIONES_LISTAS = setOf(Accion.BUSCAR, Accion.DISPONIBILIDAD)
 
 @Composable
 fun AppIvera() {
@@ -88,10 +101,38 @@ fun AppIvera() {
                 PantallaInicio(
                     sesion = sesion,
                     disponibles = ACCIONES_LISTAS,
-                    alAbrir = { },
+                    alAbrir = { accion ->
+                        when (accion) {
+                            Accion.BUSCAR -> navegador.navigate(Rutas.buscar(ModoBusqueda.PRECIOS))
+                            Accion.DISPONIBILIDAD -> navegador.navigate(Rutas.buscar(ModoBusqueda.STOCK))
+                            else -> Unit
+                        }
+                    },
                     alCerrarSesion = { alcance.launch { app.conexion.cerrarSesion() } },
                 )
             }
+        }
+        composable(Rutas.BUSCAR, arguments = listOf(navArgument("modo") { type = NavType.StringType })) { entrada ->
+            val modo = ModoBusqueda.desde(entrada.arguments?.getString("modo"))
+            PantallaBuscar(
+                vm = viewModel(factory = BuscarViewModel.fabrica(modo)),
+                alVolver = { navegador.popBackStack() },
+                alAbrirProducto = { id -> navegador.navigate(Rutas.producto(id, modo == ModoBusqueda.STOCK)) },
+            )
+        }
+        composable(
+            Rutas.PRODUCTO,
+            arguments = listOf(
+                navArgument("id") { type = NavType.LongType },
+                navArgument("stock") { type = NavType.BoolType; defaultValue = false },
+            ),
+        ) { entrada ->
+            val id = entrada.arguments?.getLong("id") ?: 0L
+            PantallaProducto(
+                vm = viewModel(factory = ProductoViewModel.fabrica(id)),
+                stockPrimero = entrada.arguments?.getBoolean("stock") ?: false,
+                alVolver = { navegador.popBackStack() },
+            )
         }
     }
 }
