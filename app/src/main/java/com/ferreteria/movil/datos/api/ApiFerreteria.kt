@@ -34,5 +34,9 @@ interface ApiFerreteria {
 
     /** Stock de varios productos en cada ubicacion. Se lee como JSON libre para aceptar lista o pagina. */
     @GET("api/inventario/resumen")
-    suspend fun resumenStock(@Query("productoIds") productoIds: String): JsonElement
+    suspend fun resumenStock(@Query("productoIds") productoIds: String?): JsonElement
+
+    /** Solo ADMIN y ALMACENERO. Responde 201 con los movimientos de kardex creados. */
+    @POST("api/inventario/ajustes")
+    suspend fun ajustar(@Body peticion: AjustePeticion): JsonElement
 }

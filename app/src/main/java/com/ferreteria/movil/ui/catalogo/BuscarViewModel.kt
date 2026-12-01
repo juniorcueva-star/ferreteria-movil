@@ -20,7 +20,10 @@ import kotlinx.coroutines.launch
 /** PRECIOS: buscar producto (muestra el precio). STOCK: stock por ubicacion (muestra el total y si esta bajo). */
 enum class ModoBusqueda(val ruta: String, val titulo: String) {
     PRECIOS("precios", "Buscar producto"),
-    STOCK("stock", "Stock por ubicación");
+    STOCK("stock", "Stock por ubicación"),
+
+    /** Para el ajuste de inventario: al tocar un producto se devuelve a la pantalla anterior. */
+    ELEGIR("elegir", "Elegir producto");
 
     companion object {
         fun desde(ruta: String?): ModoBusqueda = entries.firstOrNull { it.ruta == ruta } ?: PRECIOS

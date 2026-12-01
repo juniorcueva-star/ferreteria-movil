@@ -141,7 +141,7 @@ private fun FilaProducto(producto: Producto, modo: ModoBusqueda, stock: ResumenS
                 if (!producto.activo) Insignia("Inactivo", MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.colorScheme.onSurfaceVariant)
             }
             when (modo) {
-                ModoBusqueda.PRECIOS -> PrecioCorto(producto)
+                ModoBusqueda.PRECIOS, ModoBusqueda.ELEGIR -> PrecioCorto(producto)
                 ModoBusqueda.STOCK -> StockCorto(producto, stock)
             }
         }

@@ -3,6 +3,7 @@ package com.ferreteria.movil
 import android.app.Application
 import com.ferreteria.movil.datos.Catalogo
 import com.ferreteria.movil.datos.Conexion
+import com.ferreteria.movil.datos.Inventario
 import com.ferreteria.movil.datos.Preferencias
 import kotlinx.coroutines.MainScope
 
@@ -14,11 +15,14 @@ class IveraApp : Application() {
         private set
     lateinit var catalogo: Catalogo
         private set
+    lateinit var inventario: Inventario
+        private set
 
     override fun onCreate() {
         super.onCreate()
         preferencias = Preferencias(this)
         conexion = Conexion(preferencias, MainScope())
         catalogo = Catalogo(conexion::api)
+        inventario = Inventario(conexion::api)
     }
 }

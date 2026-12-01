@@ -82,3 +82,17 @@ Hay linterna para lugares oscuros.
 El permiso se pide al abrir el escáner y se explica para qué es. Si se niega, la pantalla lo dice y ofrece ir a
 Ajustes. Siempre se puede escribir el código a mano (sirve para etiquetas dañadas y para probar en el emulador). La cámara
 no es obligatoria en el celular (`required=false`). En las pruebas se reemplaza por una cámara falsa.
+
+## M18. Ajuste de inventario en 4 pasos y con confirmación
+La pantalla pide, en orden: tipo (Entrada en verde / Salida en rojo, sin valor por defecto para no equivocarse),
+ubicación, productos y motivo (5 a 300 letras, igual que el backend). Antes de enviar revisa todo y explica el primer
+problema con palabras simples: cantidad mayor que cero, entera si el producto va por unidades, y en una salida, que no
+supere el stock conocido. Luego muestra un resumen para confirmar, porque el movimiento queda en el kardex. Al terminar
+se ve el stock nuevo de cada producto. El backend sigue validando todo y sus mensajes se muestran tal cual.
+
+## M19. Ubicación según el rol y productos por búsqueda o escáner
+El almacenero ajusta solo su almacén: la app lo muestra fijo y no manda `ubicacionId` (el backend usa el suyo). El
+dueño elige la tienda o el almacén; como la app no tiene una ruta de ubicaciones, se sacan del resumen de stock. Los
+productos se agregan con la misma búsqueda (modo "Elegir producto") o con el escáner, que devuelven el producto al
+ajuste. Si se elige una presentación (Ej: Caja x100), la cantidad va en esa presentación y la app muestra su
+equivalente en unidad base.

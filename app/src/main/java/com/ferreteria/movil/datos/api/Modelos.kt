@@ -92,3 +92,16 @@ data class ResumenStock(
     val ubicaciones: List<StockUbicacion> = emptyList(),
     val total: Double = 0.0,
 )
+
+/** Ajuste de inventario. El almacenero no manda ubicacionId: el backend usa su almacen. */
+@Serializable
+data class AjustePeticion(
+    val ubicacionId: Long? = null,
+    val tipo: String,
+    val motivo: String,
+    val detalles: List<DetalleAjuste>,
+)
+
+/** [cantidad] va en la presentacion elegida; sin presentacion, en unidad base. */
+@Serializable
+data class DetalleAjuste(val productoId: Long, val presentacionId: Long? = null, val cantidad: Double)
