@@ -29,6 +29,8 @@ import com.ferreteria.movil.ui.catalogo.ModoBusqueda
 import com.ferreteria.movil.ui.catalogo.PantallaBuscar
 import com.ferreteria.movil.ui.catalogo.PantallaProducto
 import com.ferreteria.movil.ui.catalogo.ProductoViewModel
+import com.ferreteria.movil.ui.escaner.EscanerViewModel
+import com.ferreteria.movil.ui.escaner.PantallaEscaner
 import com.ferreteria.movil.datos.EstadoGuardado
 import com.ferreteria.movil.ui.inicio.Accion
 import com.ferreteria.movil.ui.inicio.PantallaInicio
@@ -54,6 +56,7 @@ object Rutas {
     const val LOGIN = "login"
     const val INICIO = "inicio"
     const val BUSCAR = "buscar/{modo}"
+    const val ESCANEAR = "escanear"
     const val PRODUCTO = "producto/{id}?stock={stock}"
 
     fun buscar(modo: ModoBusqueda) = "buscar/${modo.ruta}"
@@ -68,7 +71,7 @@ object Rutas {
 }
 
 /** Acciones ya construidas (las demas salen como "Próximamente"). */
-private val ACCIONES_LISTAS = setOf(Accion.BUSCAR, Accion.DISPONIBILIDAD)
+private val ACCIONES_LISTAS = setOf(Accion.BUSCAR, Accion.ESCANEAR, Accion.DISPONIBILIDAD)
 
 @Composable
 fun AppIvera() {
@@ -105,6 +108,7 @@ fun AppIvera() {
                         when (accion) {
                             Accion.BUSCAR -> navegador.navigate(Rutas.buscar(ModoBusqueda.PRECIOS))
                             Accion.DISPONIBILIDAD -> navegador.navigate(Rutas.buscar(ModoBusqueda.STOCK))
+                            Accion.ESCANEAR -> navegador.navigate(Rutas.ESCANEAR)
                             else -> Unit
                         }
                     },
@@ -118,6 +122,14 @@ fun AppIvera() {
                 vm = viewModel(factory = BuscarViewModel.fabrica(modo)),
                 alVolver = { navegador.popBackStack() },
                 alAbrirProducto = { id -> navegador.navigate(Rutas.producto(id, modo == ModoBusqueda.STOCK)) },
+            )
+        }
+        composable(Rutas.ESCANEAR) {
+            // Al encontrar el producto se abre su detalle; con "volver" se puede escanear otro
+            PantallaEscaner(
+                vm = viewModel(factory = EscanerViewModel.Fabrica),
+                alVolver = { navegador.popBackStack() },
+                alEncontrar = { producto -> navegador.navigate(Rutas.producto(producto.id)) },
             )
         }
         composable(

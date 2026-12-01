@@ -70,3 +70,15 @@ página, para no depender de un detalle del backend.
 ## M15. Pruebas que esperan de verdad lo que se guarda en otro hilo
 DataStore guarda en su propio hilo. La prueba de "si el servidor rechaza el token se cierra la sesión" a veces miraba
 antes de que terminara el guardado y fallaba al azar. Ahora espera hasta 5 segundos reales a que la sesión quede vacía.
+
+## M16. Escáner con CameraX y ML Kit, sin internet
+Se usa CameraX 1.5.3 para la cámara y ML Kit `barcode-scanning` 17.3.0 para leer los códigos. Es la versión de ML Kit
+que trae el modelo dentro de la app: funciona sin Google Play y sin internet, aunque el APK pesa unos MB más. Lee
+EAN-13/8, UPC, Code 128/39 y QR. Al leer un código la cámara se pausa, se busca en
+`/api/productos/codigo-barras/{codigo}` y se abre el detalle. Si no existe, se avisa y se ofrece "Escanear otra vez".
+Hay linterna para lugares oscuros.
+
+## M17. Permiso de cámara y código escrito a mano
+El permiso se pide al abrir el escáner y se explica para qué es. Si se niega, la pantalla lo dice y ofrece ir a
+Ajustes. Siempre se puede escribir el código a mano (sirve para etiquetas dañadas y para probar en el emulador). La cámara
+no es obligatoria en el celular (`required=false`). En las pruebas se reemplaza por una cámara falsa.
